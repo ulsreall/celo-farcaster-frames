@@ -9,16 +9,16 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@hono/node-server": "^1.8.0",
     "axios": "^1.6.2",
-    "cheerio": "^1.0.0-rc.12",
+    "canvas": "^2.11.2",
     "date-fns": "^2.30.0",
     "dotenv": "^16.3.1",
     "frog": "^0.5.5",
     "hono": "^3.10.2",
     "next": "14.0.3",
     "react": "^18",
-    "react-dom": "^18",
-    "recharts": "^2.10.1"
+    "react-dom": "^18"
   },
   "devDependencies": {
     "@types/node": "^20",

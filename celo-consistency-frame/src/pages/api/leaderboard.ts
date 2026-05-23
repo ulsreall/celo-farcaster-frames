@@ -5,25 +5,22 @@ import { getLeaderboard as getLeaderboardFromDB } from '@/utils/db';
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   try {
-    // Get the list of GitHub usernames from our database
     const usernames = getLeaderboardFromDB();
-    
+
     if (usernames.length === 0) {
-      return res.status(404).json({ error: 'No users on the leaderboard yet' });
+      // Return a placeholder image for empty leaderboard
+      res.setHeader('Content-Type', 'application/json');
+      return res.status(200).json({ message: 'No users on the leaderboard yet' });
     }
-    
-    // Get contribution data for the leaderboard
+
     const leaderboardData = await getLeaderboard(usernames);
-    
-    // Generate the leaderboard image
     const imageBuffer = await generateLeaderboardImage(leaderboardData);
-    
-    // Set the correct content type and send the image
+
     res.setHeader('Content-Type', 'image/png');
-    res.setHeader('Cache-Control', 'public, max-age=3600'); // Cache for 1 hour
+    res.setHeader('Cache-Control', 'public, max-age=3600');
     res.send(imageBuffer);
-  } catch (error) {
-    console.error('Error generating leaderboard:', error);
+  } catch (error: any) {
+    console.error('Error generating leaderboard:', error?.message || error);
     res.status(500).json({ error: 'Failed to generate leaderboard' });
   }
 }
